@@ -1,0 +1,181 @@
+backend:
+  name: github
+  repo: Currrent79/portfolio
+  branch: main
+  base_url: https://YOUR-OAUTH-HOST.example.com
+  auth_endpoint: auth
+  squash_merges: true
+  use_graphql: true
+publish_mode: editorial_workflow
+site_url: https://saugatsharmapaudel.com.np
+display_url: https://saugatsharmapaudel.com.np
+media_folder: public/uploads
+public_folder: /uploads
+media_library:
+  name: default
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} · {{status}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Description, name: summary, widget: text }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Technologies, name: technologies, widget: list, required: false }
+      - { label: Status, name: status, widget: select, options: [In progress, Complete, Archived], default: In progress }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Screenshots, name: screenshots, widget: list, field: { label: Image, name: image, widget: image }, required: false }
+      - { label: Documentation URL, name: documentation, widget: string, required: false }
+      - { label: GitHub URL, name: github, widget: string, required: false }
+      - { label: Publication date, name: publishedAt, widget: datetime }
+      - { label: Content, name: body, widget: markdown }
+  - name: research-topics
+    label: Research Topics
+    folder: content/research-topics
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Category, name: category, widget: string }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Methodology, name: methodology, widget: markdown }
+      - { label: Technical details, name: technical, widget: markdown }
+      - { label: Findings, name: findings, widget: markdown }
+      - { label: Code, name: code, widget: code, required: false }
+      - { label: Screenshots, name: screenshots, widget: list, field: { label: Image, name: image, widget: image }, required: false }
+      - { label: References, name: references, widget: list, required: false }
+      - { label: Publication date, name: publishedAt, widget: datetime }
+      - { label: Article, name: body, widget: markdown }
+  - name: walkthroughs
+    label: Write-ups & Walkthroughs
+    folder: content/walkthroughs
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Platform, name: platform, widget: string }
+      - { label: Difficulty, name: difficulty, widget: select, options: [Introductory, Intermediate, Advanced] }
+      - { label: Category, name: category, widget: string }
+      - { label: Environment, name: environment, widget: markdown }
+      - { label: Methodology, name: methodology, widget: markdown }
+      - { label: Commands, name: commands, widget: code, required: false }
+      - { label: Screenshots, name: screenshots, widget: list, field: { label: Image, name: image, widget: image }, required: false }
+      - { label: Lessons learned, name: lessons, widget: markdown }
+      - { label: Publication date, name: publishedAt, widget: datetime }
+      - { label: Write-up, name: body, widget: markdown }
+  - name: certifications
+    label: Certifications
+    folder: content/certifications
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Name, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Issuer, name: issuer, widget: string }
+      - { label: Issue date, name: issueDate, widget: date }
+      - { label: Expiry date, name: expiryDate, widget: date, required: false }
+      - { label: Credential ID, name: credentialId, widget: string, required: false }
+      - { label: Verification URL, name: verification, widget: string, required: false }
+      - { label: Certificate PDF or image, name: certificate, widget: file, required: false }
+      - { label: Summary, name: summary, widget: text, required: false }
+  - name: skills
+    label: Skills & Tools
+    folder: content/skills
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Name, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Category, name: category, widget: select, options: [Application Security, Network Security, Cloud Security, Programming, Platforms, Methodologies, Tools, Other] }
+      - { label: Proficiency, name: proficiency, widget: select, options: [Learning, Familiar, Proficient, Advanced], required: false }
+      - { label: Description, name: summary, widget: text, required: false }
+      - { label: Icon / logo, name: icon, widget: image, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+  - name: homelab
+    label: Home Lab
+    folder: content/homelab
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Environment, name: environment, widget: text }
+      - { label: Architecture, name: architecture, widget: markdown }
+      - { label: Tools, name: tools, widget: list }
+      - { label: Configuration, name: configuration, widget: markdown }
+      - { label: Screenshots, name: screenshots, widget: list, field: { label: Image, name: image, widget: image }, required: false }
+      - { label: Documentation, name: body, widget: markdown }
+  - name: blog
+    label: Blog & Notes
+    folder: content/blog
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Category, name: category, widget: string }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - { label: Publication date, name: publishedAt, widget: datetime }
+      - { label: Author, name: author, widget: string, default: Saugat Sharma Paudel }
+      - { label: Article, name: body, widget: markdown }
+  - name: experience
+    label: Experience
+    folder: content/experience
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Role, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Organization, name: organization, widget: string }
+      - { label: Location, name: location, widget: string, required: false }
+      - { label: Start date, name: startDate, widget: date }
+      - { label: End date, name: endDate, widget: date, required: false }
+      - { label: Current role, name: current, widget: boolean, default: false }
+      - { label: Description, name: summary, widget: text }
+      - { label: Responsibilities, name: responsibilities, widget: list }
+      - { label: Technologies, name: technologies, widget: list, required: false }
+  - name: achievements
+    label: Achievements
+    folder: content/achievements
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Date, name: publishedAt, widget: date }
+      - { label: Organization, name: organization, widget: string, required: false }
+      - { label: Link, name: link, widget: string, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+  - name: site
+    label: Site Configuration
+    files:
+      - label: Homepage & profile
+        name: profile
+        file: content/site/profile.yml
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Professional title, name: title, widget: string }
+          - { label: Hero intro, name: intro, widget: text }
+          - { label: Availability status, name: availability, widget: string }
+          - { label: Education, name: education, widget: string }
+          - { label: Institution, name: institution, widget: string }
+          - { label: Education dates, name: years, widget: string }
+          - { label: Resume PDF, name: resume, widget: file, required: false }
+          - { label: Email, name: email, widget: string, required: false }
+          - { label: GitHub, name: github, widget: string }
+          - { label: LinkedIn, name: linkedin, widget: string, required: false }
+          - { label: Website settings, name: settings, widget: object, fields: [{ label: Site title, name: siteTitle, widget: string }, { label: SEO description, name: description, widget: text }] }
+          - { label: About profile, name: about, widget: markdown }

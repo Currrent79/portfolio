@@ -13,9 +13,9 @@ Build with `npm run build`. GitHub Actions deploys the `dist/` output to GitHub 
 
 ## Content management
 
-The Decap CMS is available at `/admin/`. It writes Markdown and YAML into `content/` and media into `public/uploads/`; the site imports collection Markdown at build time. The CMS provides an editorial workflow and publishes through commits/PRs to the repository.
+The Decap CMS is available at `/admin/` (source files live in `public/admin/`). It writes Markdown and YAML into `content/` and media into `public/uploads/`; the site imports collection Markdown at build time. The CMS provides an editorial workflow and publishes through commits/PRs to the repository.
 
-GitHub Pages does not provide an OAuth server. CMS sign-in requires a GitHub OAuth bridge (`backend.base_url` in `admin/config.yml`) configured for repository `Currrent79/portfolio`, callback `/callback`, with its client secret held only by that service. The public CMS config intentionally contains a placeholder, never a secret. Set GitHub Pages source to **GitHub Actions** in repository Settings → Pages. To enable OAuth, configure the OAuth app and bridge with the callback URL it provides. No credentials are needed for local development or public site viewing.
+GitHub Pages does not provide an OAuth server. CMS sign-in requires a GitHub OAuth bridge (`backend.base_url` in `public/admin/config.yml`) configured for repository `Currrent79/portfolio`, callback `/callback`, with its client secret held only by that service. The public CMS config intentionally contains a placeholder, never a secret. Set GitHub Pages source to **GitHub Actions** in repository Settings → Pages. To enable OAuth, configure the OAuth app and bridge with the callback URL it provides. No credentials are needed for local development or public site viewing.
 
 ## Collections
 
